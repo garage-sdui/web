@@ -1,0 +1,5 @@
+# Who reviews a change here. A pull request needs a review from the team that owns what it changes.
+* @garage-sdui/web
+
+# Where the app is hosted, and what it may call.
+/vercel.json @garage-sdui/web @garage-sdui/platform

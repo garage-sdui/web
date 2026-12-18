@@ -10,7 +10,9 @@
     "test": "vitest run --passWithNoTests",
     "predev": "garage-team-components --kind web --dir src/team",
     "prebuild": "garage-team-components --kind web --dir src/team",
-    "image": "node scripts/image.mjs"
+    "image": "node scripts/image.mjs",
+    "docker:dev": "node ../stack/scripts/stack.mjs dev web",
+    "docker:debug": "node ../stack/scripts/stack.mjs debug web"
   },
   "dependencies": {
     "@garage/components-web": "^0.1.0",

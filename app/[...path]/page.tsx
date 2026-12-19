@@ -37,7 +37,7 @@ export default async function Page(props: Props) {
   const { id, query } = await load(props);
   try {
     const [screen, nav, ctx] = await Promise.all([fetchScreen(id, query), fetchNav(), clientContext()]);
-    return <ScreenClient initial={screen} me={nav.me} locale={ctx.locale} timeZone={ctx.timeZone} />;
+    return <ScreenClient initial={screen} me={nav.me} locale={ctx.locale} timeZone={ctx.timeZone} preview={ctx.preview} />;
   } catch (error) {
     if (!(error instanceof GatewayError)) throw error;
     if (error.code === 'SIGN_IN_REQUIRED') redirect(`/sign-in?next=${encodeURIComponent(`/${(await props.params).path.join('/')}`)}`);

@@ -23,11 +23,11 @@ interface Toast { message: string; tone: 'info' | 'success' | 'warning' | 'dange
 const TONE: Record<Toast['tone'], string> = { info: 'bg-ink', success: 'bg-success', warning: 'bg-warning', danger: 'bg-danger' };
 
 /** One page: the screen the server drew, and the calls that keep it up to date without leaving the page. */
-export function ScreenClient({ initial, me, locale, timeZone }: { initial: Answer; me: Me; locale: string; timeZone: string }) {
+export function ScreenClient({ initial, me, locale, timeZone, preview }: { initial: Answer; me: Me; locale: string; timeZone: string; preview?: string | undefined }) {
   const router = useRouter();
   const [screen, setScreen] = useState<Answer>(initial);
   const [toast, setToast] = useState<Toast | undefined>();
-  const ctx = { app: APP, platform: 'web', rendererVersion: RENDERER_VERSION, components: registeredIds(), locale, timeZone };
+  const ctx = { app: APP, platform: 'web', rendererVersion: RENDERER_VERSION, components: registeredIds(), ...(preview && { preview }), locale, timeZone };
   const params = useRef(initial.params);
   const turn = useRef(0);
 

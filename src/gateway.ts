@@ -3,6 +3,7 @@ import type { Me, ScreenAnswer } from '@garage/renderer';
 import { debugGraphql } from '@garage/subgraph-kit/debug';
 import { cookies, headers } from 'next/headers';
 import { componentIds } from './componentIds';
+import { PREVIEW_COOKIE, previewFrom } from './preview';
 
 export const COOKIE = 'garage_token';
 const gateway = () => process.env.GATEWAY_URL ?? 'http://127.0.0.1:5400/graphql';
@@ -15,7 +16,8 @@ export const ACTION = 'mutation Run($input: RunActionInput!, $ctx: ClientContext
 
 export async function clientContext() {
   const accept = (await headers()).get('accept-language')?.split(',')[0]?.split(';')[0]?.trim();
-  return { app: APP, platform: 'web', rendererVersion: RENDERER_VERSION, components: componentIds(), locale: accept && /^[A-Za-z-]{2,10}$/.test(accept) ? accept : 'en-US', timeZone: 'UTC' };
+  const preview = previewFrom((await cookies()).get(PREVIEW_COOKIE)?.value);
+  return { app: APP, platform: 'web', rendererVersion: RENDERER_VERSION, components: componentIds(), ...(preview && { preview }), locale: accept && /^[A-Za-z-]{2,10}$/.test(accept) ? accept : 'en-US', timeZone: 'UTC' };
 }
 
 export class GatewayError extends Error {

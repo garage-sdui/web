@@ -2,7 +2,7 @@
 import { ScreenView, registeredIds } from '@garage/components-web';
 import { registerDomains } from './domains';
 import type { AppActions, Me, ScreenAnswer, SubmitResult } from '@garage/renderer';
-import { RENDERER_VERSION } from '@garage/screen-schema';
+import { RENDERER_VERSION, sendPersisted } from '@garage/screen-schema';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
@@ -48,9 +48,12 @@ export function ScreenClient({ initial, me, locale, timeZone, preview }: { initi
   const reported = useRef(new Set<string>());
   const call = useCallback(async <T,>(query: string, variables: Record<string, unknown>, key?: string): Promise<T | undefined> => {
     try {
-      const response = await fetch('/api/graphql', { method: 'POST', headers: { 'content-type': 'application/json', ...(key && { 'idempotency-key': key }) }, body: JSON.stringify({ query, variables }) });
-      const body = (await response.json()) as { data?: T | null; errors?: { extensions?: { code?: string } }[] };
-      if (response.status === 401 || body.errors?.some((e) => e.extensions?.code === 'SIGN_IN_REQUIRED')) {
+      // The query goes by its hash; the text follows only when the gateway has not seen it yet.
+      const { status, body } = await sendPersisted<{ data?: T | null; errors?: { extensions?: { code?: string } }[] }>(query, variables, async (payload) => {
+        const response = await fetch('/api/graphql', { method: 'POST', headers: { 'content-type': 'application/json', ...(key && { 'idempotency-key': key }) }, body: JSON.stringify(payload) });
+        return { status: response.status, body: (await response.json()) as { data?: T | null; errors?: { extensions?: { code?: string } }[] } };
+      });
+      if (status === 401 || body.errors?.some((e) => e.extensions?.code === 'SIGN_IN_REQUIRED')) {
         window.location.href = `/sign-in?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
         return undefined;
       }

@@ -15,6 +15,7 @@ npm run image             # builds localhost:5001/garage/web:dev and pushes it
   writing its contract in the sdk (`contracts/<team>/<Name>.v1.json`, with a fallback of core components), adding
   the file, and running `npm run domains:index`. The website sends the ids of every component it contains
   (`src/componentIds.ts`) as `ctx.components`, so the server sends a fallback for any it wasn't built with.
+- Each team folder has a size budget: `npm run check:domains` bundles it on its own (gzipped, react and `@garage/*` left out, tests and stories left out) and compares it with `domains.budget.json`, which the platform team owns.
 - See and try a team component without the whole stack: `npm run storybook` (a story sits next to each component, such as `src/domains/vehicles/VinCard.stories.tsx`, and takes its props from the contract's example).
 - Vercel: see `docs/vercel.md` and `vercel.json`.
 - The app writes nothing to disk and takes every address from the environment.

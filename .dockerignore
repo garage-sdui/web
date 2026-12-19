@@ -3,3 +3,4 @@ node_modules
 .git
 src/team
 .env*
+storybook-static

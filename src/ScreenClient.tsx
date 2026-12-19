@@ -14,6 +14,7 @@ registerDomains();
 const SCREEN = 'query Screen($id: ID!, $params: JSON, $ctx: ClientContext!) { screen(id: $id, params: $params, ctx: $ctx) { id version variant title params layout data problems { path reason } maxAgeSec info } }';
 const ACTION = 'mutation Run($input: RunActionInput!, $ctx: ClientContext!) { runAction(input: $input, ctx: $ctx) { ok message fieldProblems { field message } navigate { screen params } refresh } }';
 
+const REPORT = 'mutation Report($input: ClientErrorInput!, $ctx: ClientContext!) { reportClientError(input: $input, ctx: $ctx) }';
 const SCREEN_ID = /^[a-z][a-z0-9-]*\.[a-z0-9-]+$/;
 const hrefFor = (screen: string, params: Record<string, string>) => {
   // A screen id comes from data in some screens: anything that is not a plain screen id goes home, never to another site.
@@ -44,6 +45,7 @@ export function ScreenClient({ initial, me, locale, timeZone, preview }: { initi
     return () => clearTimeout(t);
   }, [toast]);
 
+  const reported = useRef(new Set<string>());
   const call = useCallback(async <T,>(query: string, variables: Record<string, unknown>, key?: string): Promise<T | undefined> => {
     try {
       const response = await fetch('/api/graphql', { method: 'POST', headers: { 'content-type': 'application/json', ...(key && { 'idempotency-key': key }) }, body: JSON.stringify({ query, variables }) });
@@ -57,6 +59,13 @@ export function ScreenClient({ initial, me, locale, timeZone, preview }: { initi
       return undefined;
     }
   }, []);
+
+  /** Tells the screen service, once for each message, that something on this screen could not be drawn: its owner sees it. */
+  const report = (message: string) => {
+    if (reported.current.has(message)) return;
+    reported.current.add(message);
+    void call(REPORT, { input: { screen: screen.id, message }, ctx });
+  };
 
   /** Loads this screen again with other params, and keeps the address in step. Late replies are dropped. */
   const load = useCallback(async (next: Record<string, string>) => {
@@ -83,7 +92,7 @@ export function ScreenClient({ initial, me, locale, timeZone, preview }: { initi
 
   return (
     <>
-      <ScreenView screen={screen} me={me} app={app} hrefFor={hrefFor} locale={locale} timeZone={timeZone} onIssue={(m) => console.warn('[screen]', m)} />
+      <ScreenView screen={screen} me={me} app={app} hrefFor={hrefFor} locale={locale} timeZone={timeZone} onIssue={(m) => { console.warn('[screen]', m); report(m); }} />
       {screen.info ? (
         <p className="mt-lg text-sm text-muted">
           {screen.id} version {screen.version}{screen.variant ? `, the ${screen.variant} variant` : ''}

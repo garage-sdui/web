@@ -1,7 +1,6 @@
 'use client';
-import { ScreenView } from '@garage/components-web';
+import { ScreenView, registeredIds } from '@garage/components-web';
 import './team';
-import { TEAM_COMPONENTS } from './team/types';
 import type { AppActions, Me, ScreenAnswer, SubmitResult } from '@garage/renderer';
 import { RENDERER_VERSION } from '@garage/screen-schema';
 import { useRouter } from 'next/navigation';
@@ -28,7 +27,7 @@ export function ScreenClient({ initial, me, locale, timeZone }: { initial: Answe
   const router = useRouter();
   const [screen, setScreen] = useState<Answer>(initial);
   const [toast, setToast] = useState<Toast | undefined>();
-  const ctx = { app: APP, platform: 'web', rendererVersion: RENDERER_VERSION, teamComponents: [...TEAM_COMPONENTS], locale, timeZone };
+  const ctx = { app: APP, platform: 'web', rendererVersion: RENDERER_VERSION, components: registeredIds(), locale, timeZone };
   const params = useRef(initial.params);
   const turn = useRef(0);
 

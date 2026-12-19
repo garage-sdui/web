@@ -26,5 +26,6 @@ jobs:
           printf '@garage:registry=%s\n@garage-teams:registry=%s\n//%s:_authToken=%s\nreplace-registry-host=always\n' \
             "$NPM_REGISTRY_URL" "$NPM_REGISTRY_URL" "$host" "$NPM_TOKEN" > .npmrc
       - run: npm ci --no-audit --no-fund
+      - run: npm run check:domains
       - run: npm run build
       - run: npm test

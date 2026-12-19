@@ -9,7 +9,7 @@ requests that matters, and gets every address from the environment. That is what
 |---|---|---|
 | Framework | Next.js | `vercel.json` says so |
 | Install command | `npm ci` | The lock file decides versions |
-| Build command | `npm run build` | `prebuild` first registers the teams' components (`garage-team-components`) |
+| Build command | `npm run build` | the teams' components are in `src/domains`, so nothing is made first |
 | Region | next to the gateway (`vercel.json` has `iad1`) | A page is two trips through the gateway; keep them short |
 | Function duration | 15 s | The gateway call times out at 12 s |
 
@@ -26,7 +26,7 @@ forwards to the gateway. The token lives in an http-only cookie.
 
 ## The registry for `@garage/*`
 
-Vercel must be able to install the `@garage` and `@garage-teams` packages. Add an `.npmrc` through the project's
+Vercel must be able to install the `@garage` packages. Add an `.npmrc` through the project's
 environment (an `NPM_RC` secret written at build time), or use Vercel's private npm support, pointing both scopes at the company registry.
 
 ## Reaching the gateway

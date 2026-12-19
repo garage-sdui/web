@@ -8,14 +8,13 @@
     "start": "next start -p 5200",
     "dev": "next dev -p 5200",
     "test": "vitest run --passWithNoTests",
-    "predev": "garage-team-components --kind web --dir src/team",
-    "prebuild": "garage-team-components --kind web --dir src/team",
     "image": "node scripts/image.mjs",
     "docker:dev": "node ../stack/scripts/stack.mjs dev web",
-    "docker:debug": "node ../stack/scripts/stack.mjs debug web"
+    "docker:debug": "node ../stack/scripts/stack.mjs debug web",
+    "domains:index": "node scripts/domains-index.mjs --kind web",
+    "check:domains": "node scripts/domains-index.mjs --kind web --check && node scripts/check-domain-imports.mjs"
   },
   "dependencies": {
-    "@garage-teams/vehicles": "^0.2.0",
     "@garage/components-web": "^0.2.2",
     "@garage/contracts": "^0.2.2",
     "@garage/design-tokens": "^0.1.0",
@@ -29,7 +28,6 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@garage/cli": "^0.6.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",

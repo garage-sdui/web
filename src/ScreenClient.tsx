@@ -1,6 +1,6 @@
 'use client';
 import { ScreenView, registeredIds } from '@garage/components-web';
-import './team';
+import { registerDomains } from './domains';
 import type { AppActions, Me, ScreenAnswer, SubmitResult } from '@garage/renderer';
 import { RENDERER_VERSION } from '@garage/screen-schema';
 import { useRouter } from 'next/navigation';

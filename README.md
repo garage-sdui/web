@@ -10,8 +10,10 @@ npm run build
 npm run image             # builds localhost:5001/garage/web:dev and pushes it
 ```
 
-- Custom components of the teams come from `@garage-teams/*` packages (see `src/team/`, made before each build).
-  The website sends their names (`src/team/types.ts`) as `ctx.teamComponents`, so the server sends fallbacks for
-  any it wasn't built with.
+- The teams' own components are in `src/domains/<team>/<Name>.tsx`, owned by that team through `CODEOWNERS`; a
+  team folder may import the platform's packages and its own files only (`npm run check:domains`). Add one by
+  writing its contract in the sdk (`contracts/<team>/<Name>.v1.json`, with a fallback of core components), adding
+  the file, and running `npm run domains:index`. The website sends the ids of every component it contains
+  (`src/componentIds.ts`) as `ctx.components`, so the server sends a fallback for any it wasn't built with.
 - Vercel: see `docs/vercel.md` and `vercel.json`.
 - The app writes nothing to disk and takes every address from the environment.

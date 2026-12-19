@@ -8,6 +8,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 type Answer = ScreenAnswer & { info?: Record<string, unknown> };
 const APP = 'garage-web';
+// Every team component this app contains is added before any screen is drawn.
+registerDomains();
+
 const SCREEN = 'query Screen($id: ID!, $params: JSON, $ctx: ClientContext!) { screen(id: $id, params: $params, ctx: $ctx) { id version variant title params layout data problems { path reason } maxAgeSec info } }';
 const ACTION = 'mutation Run($input: RunActionInput!, $ctx: ClientContext!) { runAction(input: $input, ctx: $ctx) { ok message fieldProblems { field message } navigate { screen params } refresh } }';
 

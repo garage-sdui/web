@@ -11,5 +11,7 @@ npm run image             # builds localhost:5001/garage/web:dev and pushes it
 ```
 
 - Custom components of the teams come from `@garage-teams/*` packages (see `src/team/`, made before each build).
+  The website sends their names (`src/team/types.ts`) as `ctx.teamComponents`, so the server sends fallbacks for
+  any it wasn't built with.
 - Vercel: see `docs/vercel.md` and `vercel.json`.
 - The app writes nothing to disk and takes every address from the environment.

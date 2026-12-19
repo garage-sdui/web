@@ -15,24 +15,24 @@
     "docker:debug": "node ../stack/scripts/stack.mjs debug web"
   },
   "dependencies": {
+    "@garage-teams/vehicles": "^0.1.0",
     "@garage/components-web": "^0.1.0",
     "@garage/design-tokens": "^0.1.0",
     "@garage/renderer": "^0.1.0",
     "@garage/screen-schema": "^0.1.0",
     "@garage/subgraph-kit": "^0.1.0",
-    "@garage-teams/vehicles": "^0.1.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "tailwindcss": "^4.3.5",
-    "@tailwindcss/postcss": "^4.3.5"
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@garage/cli": "^0.2.0",
-    "typescript": "^5.9.3",
-    "vitest": "^3.2.0",
+    "@garage/cli": "^0.3.2",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0"
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.0"
   }
 }

@@ -12,7 +12,7 @@
     "docker:dev": "node ../stack/scripts/stack.mjs dev web",
     "docker:debug": "node ../stack/scripts/stack.mjs debug web",
     "domains:index": "node scripts/domains-index.mjs --kind web",
-    "check:domains": "node scripts/domains-index.mjs --kind web --check && node scripts/check-domain-imports.mjs",
+    "check:domains": "node scripts/domains-index.mjs --kind web --check && node scripts/check-domain-imports.mjs && node scripts/check-domain-size.mjs",
     "storybook": "storybook dev -p 6006 --no-open",
     "build-storybook": "storybook build -o storybook-static"
   },
@@ -34,6 +34,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "esbuild": "^0.28.2",
     "storybook": "^11.0.7",
     "typescript": "^5.9.3",
     "vitest": "^3.2.0"

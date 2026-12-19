@@ -6,6 +6,9 @@ import { posix, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const ALLOWED = [/^react($|\/)/, /^react-dom($|\/)/, /^react-native($|\/)/, /^next\//, /^@garage\/(?!cli($|\/))[a-z-]+($|\/)/];
+/** A story only runs in Storybook and is never shipped, so it may import Storybook as well. */
+const STORY = /\.stories\.[^./]+$/;
+const STORYBOOK = [/^storybook($|\/)/, /^@storybook\//];
 const FROM = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|\bimport\s+)['"]([^'"]+)['"]/g;
 
 /** Messages for every import in a team folder that leaves what it may use. Empty means fine. */
@@ -15,7 +18,7 @@ export function findViolations(files) {
     const folder = /^(src\/domains\/[^/]+)\//.exec(path)?.[1];
     if (!folder) continue;
     for (const [, spec] of source.matchAll(FROM)) {
-      const ok = spec.startsWith('.') ? `${posix.normalize(posix.join(posix.dirname(path), spec))}/`.startsWith(`${folder}/`) : ALLOWED.some((rule) => rule.test(spec));
+      const ok = spec.startsWith('.') ? `${posix.normalize(posix.join(posix.dirname(path), spec))}/`.startsWith(`${folder}/`) : [...ALLOWED, ...(STORY.test(path) ? STORYBOOK : [])].some((rule) => rule.test(spec));
       if (!ok) problems.push(`${path}: imports "${spec}"; a team folder may import the platform's packages and its own files only`);
     }
   }

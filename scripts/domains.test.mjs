@@ -27,6 +27,11 @@ describe('what a team folder may import', () => {
     const source = "export { a } from '../other/x';\nconst b = await import('../other/y');\nconst c = require('../other/z');\nimport '../other/side';\nimport type { T } from '../other/t';";
     expect(findViolations([{ path: 'src/domains/vehicles/A.tsx', source }])).toHaveLength(5);
   });
+  it('a story may import Storybook, which is never shipped; any other file may not', () => {
+    expect(findViolations([at('src/domains/vehicles/VinCard.stories.tsx', '@storybook/nextjs-vite', 'storybook/test', './VinCard')])).toEqual([]);
+    expect(findViolations([at('src/domains/vehicles/VinCard.tsx', '@storybook/nextjs-vite')])).toHaveLength(1);
+    expect(findViolations([at('src/domains/vehicles/VinCard.stories.tsx', 'lodash')])).toHaveLength(1);
+  });
   it('the generated files at the top of src/domains are not a team folder', () => {
     expect(findViolations([at('src/domains/index.ts', './vehicles/VinCard', '@garage/components-web'), at('src/domains/ids.ts')])).toEqual([]);
   });

@@ -10,7 +10,7 @@ const gateway = () => process.env.GATEWAY_URL ?? 'http://127.0.0.1:5400/graphql'
 export const identity = () => process.env.IDENTITY_URL ?? 'http://127.0.0.1:5430';
 export const APP = 'garage-web';
 
-export const SCREEN = 'query Screen($id: ID!, $params: JSON, $ctx: ClientContext!) { screen(id: $id, params: $params, ctx: $ctx) { id version variant title params layout data problems { path reason } maxAgeSec info } }';
+export const SCREEN = 'query Screen($id: ID!, $params: JSON, $ctx: ClientContext!) { screen(id: $id, params: $params, ctx: $ctx) { id version variant title params layout maxAgeSec info } }';
 export const NAV = 'query Nav($ctx: ClientContext!) { navigation(ctx: $ctx) { start items { label screen } } me { sub name tenant role permissions } }';
 export const ACTION = 'mutation Run($input: RunActionInput!, $ctx: ClientContext!) { runAction(input: $input, ctx: $ctx) { ok message fieldProblems { field message } navigate { screen params } refresh } }';
 

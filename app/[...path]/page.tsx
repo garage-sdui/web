@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
-import { ask, clientContext, fetchNav, fetchScreen, GatewayError, screenOfPath } from '../../src/gateway';
+import { clientContext, fetchScreen, GatewayError, screenOfPath } from '../../src/gateway';
 import { ScreenClient } from '../../src/ScreenClient';
 
 export const dynamic = 'force-dynamic';
@@ -36,8 +36,8 @@ const Problem = ({ title, children }: { title: string; children: React.ReactNode
 export default async function Page(props: Props) {
   const { id, query } = await load(props);
   try {
-    const [screen, nav, ctx] = await Promise.all([fetchScreen(id, query), fetchNav(), clientContext()]);
-    return <ScreenClient initial={screen} me={nav.me} locale={ctx.locale} timeZone={ctx.timeZone} preview={ctx.preview} />;
+    const [screen, ctx] = await Promise.all([fetchScreen(id, query), clientContext()]);
+    return <ScreenClient initial={screen} locale={ctx.locale} timeZone={ctx.timeZone} preview={ctx.preview} />;
   } catch (error) {
     if (!(error instanceof GatewayError)) throw error;
     if (error.code === 'SIGN_IN_REQUIRED') redirect(`/sign-in?next=${encodeURIComponent(`/${(await props.params).path.join('/')}`)}`);
@@ -48,4 +48,3 @@ export default async function Page(props: Props) {
     return <Problem title="This page could not be loaded">Try again in a moment. If it keeps happening, tell your platform team.</Problem>;
   }
 }
-void ask;

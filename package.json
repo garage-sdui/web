@@ -17,12 +17,12 @@
     "build-storybook": "storybook build -o storybook-static"
   },
   "dependencies": {
-    "@garage/components-web": "^0.3.0",
+    "@garage/components-web": "^0.3.2",
     "@garage/contracts": "^0.2.3",
     "@garage/design-tokens": "^0.1.0",
-    "@garage/renderer": "^0.2.0",
-    "@garage/screen-schema": "^0.5.0",
-    "@garage/subgraph-kit": "^0.1.0",
+    "@garage/renderer": "^0.2.2",
+    "@garage/screen-schema": "^0.6.0",
+    "@garage/subgraph-kit": "^0.1.2",
     "@tailwindcss/postcss": "^4.3.5",
     "next": "16.5.2",
     "react": "19.3.1",
